@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid Dojo 🥷</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid #e63946;
+    }
+
+    .nav-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #e63946;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      background: #e63946;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    /* Section Styles */
+    .section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: #e63946;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .section-subtitle {
+      color: #aaa;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+
+    /* Controls Panel */
+    .controls {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .control-group {
+      margin-bottom: 15px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .control-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    select, input[type="number"], input[type="text"] {
+      padding: 10px 15px;
+      font-size: 1rem;
+      border: 2px solid #444;
+      border-radius: 5px;
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: #e63946;
+    }
+
+    input[type="range"] {
+      width: 150px;
+    }
+
+    .value-display {
+      background: #e63946;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-weight: bold;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    /* Demo Grid Container */
+    .demo-container {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      padding: 20px;
+      min-height: 400px;
+      position: relative;
+    }
+
+    .grid-demo {
+      display: grid;
+      min-height: 350px;
+      background: 
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      border-radius: 8px;
+      padding: 5px;
+    }
+
+    /* Grid Items - Japanese Food Theme */
+    .grid-item {
+      background: linear-gradient(145deg, #2d2d44, #1a1a2e);
+      border: 2px solid #e63946;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      padding: 15px;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .grid-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+    }
+
+    .item-label {
+      font-size: 0.9rem;
+      margin-top: 8px;
+      color: #ffd700;
+    }
+
+    /* Code Display */
+    .code-display {
+      background: #0d1117;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      overflow-x: auto;
+      border: 1px solid #30363d;
+    }
+
+    .code-display .property {
+      color: #79c0ff;
+    }
+
+    .code-display .value {
+      color: #a5d6ff;
+    }
+
+    .code-display .selector {
+      color: #ffa657;
+    }
+
+    .code-display .punctuation {
+      color: #8b949e;
+    }
+
+    /* Grid Lines Overlay - More Visible */
+    .grid-lines-container {
+      position: relative;
+    }
+
+    .grid-line-numbers {
+      font-size: 1.1rem;
+      color: #1a1a2e;
+      font-weight: bold;
+      background: #ffd700;
+      padding: 4px 10px;
+      border-radius: 5px;
+      z-index: 10;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    /* Visible Grid Lines */
+    .grid-with-lines {
+      position: relative;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .grid-line-vertical {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(255, 215, 0, 0.6);
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+    }
+
+    .grid-line-horizontal {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 215, 0, 0.6);
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+    }
+
+    .column-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 0;
+    }
+
+    .row-labels {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-right: 8px;
+      padding: 0;
+    }
+
+    .placement-demo-wrapper {
+      display: flex;
+    }
+
+    .placement-grid-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    /* Ninja Items - Different Colors */
+    .ninja-1 {
+      background: linear-gradient(145deg, #e63946, #b02a37) !important;
+      border-color: #ff6b6b !important;
+    }
+
+    .ninja-2 {
+      background: linear-gradient(145deg, #2a9d8f, #1d7068) !important;
+      border-color: #4ecdc4 !important;
+    }
+
+    .ninja-3 {
+      background: linear-gradient(145deg, #9d4edd, #7b2cbf) !important;
+      border-color: #c77dff !important;
+    }
+
+    .ninja-4 {
+      background: linear-gradient(145deg, #f77f00, #d65f00) !important;
+      border-color: #fcbf49 !important;
+    }
+
+    /* Ninja Items for Grid Areas */
+    .ninja-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .ninja-item .area-name {
+      font-size: 1rem;
+      margin-top: 10px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .header-area {
+      background: linear-gradient(145deg, #e63946, #b02a37);
+    }
+
+    .sidebar-area {
+      background: linear-gradient(145deg, #457b9d, #2d5a7b);
+    }
+
+    .main-area {
+      background: linear-gradient(145deg, #2a9d8f, #1d7068);
+    }
+
+    .footer-area {
+      background: linear-gradient(145deg, #6c757d, #495057);
+    }
+
+    /* Highlight selected item */
+    .grid-item.selected {
+      border-color: #ffd700;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+
+    /* Instructions */
+    .instructions {
+      background: rgba(255, 215, 0, 0.1);
+      border-left: 4px solid #ffd700;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .instructions p {
+      margin: 0;
+      color: #ffd700;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Preset Buttons */
+    .preset-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .preset-btn {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .preset-btn:hover {
+      background: #e63946;
+      border-color: #e63946;
+    }
+
+    .preset-btn.active {
+      background: #e63946;
+      border-color: #e63946;
+    }
+
+    .reset-btn {
+      padding: 10px 20px;
+      background: #ffd700;
+      color: #1a1a2e;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reset-btn:hover {
+      background: #ffed4a;
+      transform: translateY(-2px);
+    }
+
+    /* Item selector for grid-column/row */
+    .item-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .item-select-btn {
+      padding: 10px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid #444;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+    }
+
+    .item-select-btn:hover {
+      border-color: #e63946;
+    }
+
+    .item-select-btn.active {
+      border-color: #ffd700;
+      background: rgba(255, 215, 0, 0.2);
+    }
+
+    /* Two column layout for some sections */
+    .two-column {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Grid area visual editor */
+    .area-editor {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 15px;
+    }
+
+    .area-cell {
+      padding: 15px;
+      text-align: center;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .area-cell.header { background: #e63946; }
+    .area-cell.sidebar { background: #457b9d; }
+    .area-cell.main { background: #2a9d8f; }
+    .area-cell.footer { background: #6c757d; }
+
+    /* Template area code input */
+    .area-code-input {
+      width: 100%;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      padding: 15px;
+      border-radius: 8px;
+      border: 2px solid #444;
+      background: #0d1117;
+      color: #a5d6ff;
+      resize: vertical;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="logo">🥷 CSS Grid Dojo</div>
+      <div class="nav-links">
+        <a href="#columns-rows">Columns & Rows</a>
+        <a href="#gap">Gap</a>
+        <a href="#placement">Grid Placement</a>
+        <a href="#areas">Template Areas</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- SECTION 1: Grid Template Columns & Rows -->
+    <section class="section" id="columns-rows">
+      <h2 class="section-title">🍣 Grid Template Columns & Rows</h2>
+      <p class="section-subtitle">Control how your grid is divided. Think of it like arranging sushi on a plate!</p>
+
+      <div class="two-column">
+        <div class="controls">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span style="color: #ffd700; font-weight: bold;">⚙️ Controls</span>
+            <button class="reset-btn" id="resetSection1">🔄 Reset</button>
+          </div>
+
+          <div class="control-group">
+            <label>grid-template-columns:</label>
+            <div class="preset-buttons">
+              <button class="preset-btn active" data-columns="1fr 1fr 1fr">1fr 1fr 1fr</button>
+              <button class="preset-btn" data-columns="1fr 2fr 1fr">1fr 2fr 1fr</button>
+              <button class="preset-btn" data-columns="200px 1fr">200px 1fr</button>
+              <button class="preset-btn" data-columns="repeat(4, 1fr)">repeat(4, 1fr)</button>
+              <button class="preset-btn" data-columns="100px 1fr 100px">100px 1fr 100px</button>
+            </div>
+            <input type="text" id="columnsInput" value="1fr 1fr 1fr" style="width: 100%; margin-top: 10px;">
+          </div>
+
+          <div class="control-group">
+            <label>grid-template-rows:</label>
+            <div class="preset-buttons">
+              <button class="preset-btn rows-btn active" data-rows="auto">auto (default)</button>
+              <button class="preset-btn rows-btn" data-rows="100px 150px">100px 150px</button>
+              <button class="preset-btn rows-btn" data-rows="1fr 2fr">1fr 2fr</button>
+              <button class="preset-btn rows-btn" data-rows="repeat(3, 100px)">repeat(3, 100px)</button>
+            </div>
+            <input type="text" id="rowsInput" value="auto" style="width: 100%; margin-top: 10px;">
+          </div>
+
+          <div class="code-display">
+            <span class="selector">.container</span> <span class="punctuation">{</span><br>
+            &nbsp;&nbsp;<span class="property">display</span><span class="punctuation">:</span> <span class="value">grid</span><span class="punctuation">;</span><br>
+            &nbsp;&nbsp;<span class="property">grid-template-columns</span><span class="punctuation">:</span> <span class="value" id="codeColumns">1fr 1fr 1fr</span><span class="punctuation">;</span><br>
+            &nbsp;&nbsp;<span class="property">grid-template-rows</span><span class="punctuation">:</span> <span class="value" id="codeRows">auto</span><span class="punctuation">;</span><br>
+            <span class="punctuation">}</span>
+          </div>
+        </div>
+
+        <div class="demo-container">
+          <div class="grid-demo" id="gridDemo1">
+            <div class="grid-item">🍣<span class="item-label">Sushi</span></div>
+            <div class="grid-item">🍜<span class="item-label">Ramen</span></div>
+            <div class="grid-item">🍙<span class="item-label">Onigiri</span></div>
+            <div class="grid-item">🍡<span class="item-label">Dango</span></div>
+            <div class="grid-item">🧋<span class="item-label">Boba</span></div>
+            <div class="grid-item">🍵<span class="item-label">Matcha</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Gap -->
+    <section class="section" id="gap">
+      <h2 class="section-title">🥢 Gap (Spacing)</h2>
+      <p class="section-subtitle">Add breathing room between your grid items - like spacing between dishes!</p>
+
+      <div class="two-column">
+        <div class="controls">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span style="color: #ffd700; font-weight: bold;">⚙️ Controls</span>
+            <button class="reset-btn" id="resetSection2">🔄 Reset</button>
+          </div>
+
+          <div class="control-group">
+            <label>gap: <span class="value-display" id="gapValue">20px</span></label>
+            <input type="range" id="gapSlider" min="0" max="50" value="20">
+          </div>
+
+          <div class="control-group">
+            <label>Or set row-gap and column-gap separately:</label>
+            <div class="control-row">
+              <span>row-gap:</span>
+              <input type="number" id="rowGapInput" value="20" min="0" max="50" style="width: 70px;">
+              <span>column-gap:</span>
+              <input type="number" id="colGapInput" value="20" min="0" max="50" style="width: 70px;">
+            </div>
+          </div>
+
+          <div class="code-display">
+            <span class="selector">.container</span> <span class="punctuation">{</span><br>
+            &nbsp;&nbsp;<span class="property">display</span><span class="punctuation">:</span> <span class="value">grid</span><span class="punctuation">;</span><br>
+            &nbsp;&nbsp;<span class="property">grid-template-columns</span><span class="punctuation">:</span> <span class="value">repeat(3, 1fr)</span><span class="punctuation">;</span><br>
+            &nbsp;&nbsp;<span class="property">gap</span><span class="punctuation">:</span> <span class="value" id="codeGap">20px</span><span class="punctuation">;</span><br>
+            <span class="punctuation">}</span>
+          </div>
+        </div>
+
+        <div class="demo-container">
+          <div class="grid-demo" id="gridDemo2" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <div class="grid-item">🥟<span class="item-label">Gyoza</span></div>
+            <div class="grid-item">🍱<span class="item-label">Bento</span></div>
+            <div class="grid-item">🍘<span class="item-label">Senbei</span></div>
+            <div class="grid-item">🥮<span class="item-label">Mochi</span></div>
+            <div class="grid-item">🍢<span class="item-label">Oden</span></div>
+            <div class="grid-item">🥡<span class="item-label">Takeout</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Grid Placement (grid-column & grid-row) -->
+    <section class="section" id="placement">
+      <h2 class="section-title">🥷 Grid Placement (grid-column & grid-row)</h2>
+      <p class="section-subtitle">Position items precisely using grid line numbers. Train like a ninja!</p>
+
+      <div class="instructions">
+        <p>👆 Select a ninja below, then adjust their grid-column and grid-row values to move them around!</p>
+      </div>
+
+      <div class="two-column">
+        <div class="controls">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span style="color: #ffd700; font-weight: bold;">⚙️ Controls</span>
+            <button class="reset-btn" id="resetSection3">🔄 Reset</button>
+          </div>
+
+          <div class="control-group">
+            <label>Select a Ninja to Move:</label>
+            <div class="item-selector">
+              <button class="item-select-btn active" data-item="0" style="border-color: #e63946; background: rgba(230,57,70,0.2);">🥷 Red</button>
+              <button class="item-select-btn" data-item="1" style="border-color: #2a9d8f;">🦹 Green</button>
+              <button class="item-select-btn" data-item="2" style="border-color: #9d4edd;">👤 Purple</button>
+              <button class="item-select-btn" data-item="3" style="border-color: #f77f00;">🧑‍🎤 Orange</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>grid-column: <span id="colStartVal">auto</span> / <span id="colEndVal">auto</span></label>
+            <div class="control-row">
+              <span>Start:</span>
+              <select id="colStart">
+                <option value="auto">auto</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+              <span>End:</span>
+              <select id="colEnd">
+                <option value="auto">auto</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>grid-row: <span id="rowStartVal">auto</span> / <span id="rowEndVal">auto</span></label>
+            <div class="control-row">
+              <span>Start:</span>
+              <select id="rowStart">
+                <option value="auto">auto</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+              <span>End:</span>
+              <select id="rowEnd">
+                <option value="auto">auto</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="code-display">
+            <span class="selector" id="ninjaSelector">.red-ninja</span> <span class="punctuation">{</span><br>
+            &nbsp;&nbsp;<span class="property">grid-column</span><span class="punctuation">:</span> <span class="value" id="codePlacementCol">auto</span><span class="punctuation">;</span><br>
+            &nbsp;&nbsp;<span class="property">grid-row</span><span class="punctuation">:</span> <span class="value" id="codePlacementRow">auto</span><span class="punctuation">;</span><br>
+            <span class="punctuation">}</span>
+          </div>
+        </div>
+
+        <div class="demo-container">
+          <!-- Column Line Numbers -->
+          <div class="column-labels">
+            <span class="grid-line-numbers">1</span>
+            <span class="grid-line-numbers">2</span>
+            <span class="grid-line-numbers">3</span>
+            <span class="grid-line-numbers">4</span>
+          </div>
+          
+          <div class="placement-demo-wrapper">
+            <!-- Row Line Numbers -->
+            <div class="row-labels">
+              <span class="grid-line-numbers">1</span>
+              <span class="grid-line-numbers">2</span>
+              <span class="grid-line-numbers">3</span>
+              <span class="grid-line-numbers">4</span>
+            </div>
+
+            <div class="placement-grid-wrapper">
+              <!-- Grid Lines Overlay -->
+              <div class="grid-overlay" id="gridOverlay">
+                <!-- Vertical lines - will be positioned by JS -->
+                <div class="grid-line-vertical" style="left: 0%;"></div>
+                <div class="grid-line-vertical" style="left: 33.33%;"></div>
+                <div class="grid-line-vertical" style="left: 66.66%;"></div>
+                <div class="grid-line-vertical" style="left: calc(100% - 3px);"></div>
+                <!-- Horizontal lines -->
+                <div class="grid-line-horizontal" style="top: 0%;"></div>
+                <div class="grid-line-horizontal" style="top: 33.33%;"></div>
+                <div class="grid-line-horizontal" style="top: 66.66%;"></div>
+                <div class="grid-line-horizontal" style="top: calc(100% - 3px);"></div>
+              </div>
+
+              <div class="grid-demo" id="gridDemo3" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 110px); gap: 10px;">
+                <div class="grid-item ninja-1 selected" data-index="0">🥷<span class="item-label">Red Ninja</span></div>
+                <div class="grid-item ninja-2" data-index="1">🦹<span class="item-label">Green Ninja</span></div>
+                <div class="grid-item ninja-3" data-index="2">👤<span class="item-label">Purple Ninja</span></div>
+                <div class="grid-item ninja-4" data-index="3">🧑‍🎤<span class="item-label">Orange Ninja</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 15px; padding: 15px; background: rgba(255,215,0,0.15); border-radius: 8px; border: 1px solid #ffd700;">
+            <p style="margin: 0; font-size: 0.95rem; color: #ffd700;">
+              💡 <strong>The yellow lines are grid lines!</strong> A 3-column grid has 4 vertical lines (1, 2, 3, 4). 
+              <br><br>
+              <code style="background: #1a1a2e; padding: 3px 8px; border-radius: 4px;">grid-column: 1 / 4</code> means "start at line 1, end at line 4" (spans all 3 columns!)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Grid Template Areas -->
+    <section class="section" id="areas">
+      <h2 class="section-title">🏯 Grid Template Areas</h2>
+      <p class="section-subtitle">Name your grid areas for readable layouts - like designing a Japanese castle!</p>
+
+      <div class="two-column">
+        <div class="controls">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span style="color: #ffd700; font-weight: bold;">⚙️ Controls</span>
+            <button class="reset-btn" id="resetSection4">🔄 Reset</button>
+          </div>
+
+          <div class="control-group">
+            <label>grid-template-areas:</label>
+            <textarea class="area-code-input" id="areasInput">"header header header"
+"sidebar main main"
+"footer footer footer"</textarea>
+          </div>
+
+          <div class="control-group">
+            <label>Quick Layouts:</label>
+            <div class="preset-buttons">
+              <button class="preset-btn area-preset active" data-areas='"header header header" "sidebar main main" "footer footer footer"'>Holy Grail</button>
+              <button class="preset-btn area-preset" data-areas='"header header" "sidebar main" "sidebar footer"'>Sidebar Full</button>
+              <button class="preset-btn area-preset" data-areas='"header header header" "main main main" "footer footer footer"'>Simple Stack</button>
+              <button class="preset-btn area-preset" data-areas='"header header header" "sidebar main aside" "footer footer footer"'>Two Sidebars</button>
+            </div>
+          </div>
+
+          <div class="code-display">
+            <span class="selector">.container</span> <span class="punctuation">{</span><br>
+            &nbsp;&nbsp;<span class="property">display</span><span class="punctuation">:</span> <span class="value">grid</span><span class="punctuation">;</span><br>
+            &nbsp;&nbsp;<span class="property">grid-template-columns</span><span class="punctuation">:</span> <span class="value">200px 1fr 1fr</span><span class="punctuation">;</span><br>
+            &nbsp;&nbsp;<span class="property">grid-template-areas</span><span class="punctuation">:</span><br>
+            <span class="value" id="codeAreas" style="white-space: pre-wrap;">&nbsp;&nbsp;&nbsp;&nbsp;"header header header"
+&nbsp;&nbsp;&nbsp;&nbsp;"sidebar main main"
+&nbsp;&nbsp;&nbsp;&nbsp;"footer footer footer"</span><span class="punctuation">;</span><br>
+            <span class="punctuation">}</span><br><br>
+            <span class="selector">.header</span> <span class="punctuation">{</span> <span class="property">grid-area</span><span class="punctuation">:</span> <span class="value">header</span><span class="punctuation">;</span> <span class="punctuation">}</span><br>
+            <span class="selector">.sidebar</span> <span class="punctuation">{</span> <span class="property">grid-area</span><span class="punctuation">:</span> <span class="value">sidebar</span><span class="punctuation">;</span> <span class="punctuation">}</span><br>
+            <span class="selector">.main</span> <span class="punctuation">{</span> <span class="property">grid-area</span><span class="punctuation">:</span> <span class="value">main</span><span class="punctuation">;</span> <span class="punctuation">}</span><br>
+            <span class="selector">.footer</span> <span class="punctuation">{</span> <span class="property">grid-area</span><span class="punctuation">:</span> <span class="value">footer</span><span class="punctuation">;</span> <span class="punctuation">}</span>
+          </div>
+        </div>
+
+        <div class="demo-container">
+          <div class="grid-demo" id="gridDemo4" style="grid-template-columns: 200px 1fr 1fr; grid-template-rows: 80px 1fr 80px; min-height: 450px; gap: 10px;">
+            <div class="grid-item ninja-item header-area" style="grid-area: header;">
+              ⛩️
+              <span class="area-name">header</span>
+            </div>
+            <div class="grid-item ninja-item sidebar-area" style="grid-area: sidebar;">
+              🎋
+              <span class="area-name">sidebar</span>
+            </div>
+            <div class="grid-item ninja-item main-area" style="grid-area: main;">
+              🏯
+              <span class="area-name">main</span>
+            </div>
+            <div class="grid-item ninja-item footer-area" style="grid-area: footer;">
+              🌸
+              <span class="area-name">footer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>🥷 CSS Grid Dojo - Master the art of layout! 🏯</p>
+  </footer>
+
+  <script>
+    // ============================================
+    // SECTION 1: Grid Template Columns & Rows
+    // ============================================
+    const gridDemo1 = document.getElementById('gridDemo1');
+    const columnsInput = document.getElementById('columnsInput');
+    const rowsInput = document.getElementById('rowsInput');
+    const codeColumns = document.getElementById('codeColumns');
+    const codeRows = document.getElementById('codeRows');
+
+    // Reset Section 1
+    document.getElementById('resetSection1').addEventListener('click', function() {
+      columnsInput.value = '1fr 1fr 1fr';
+      rowsInput.value = 'auto';
+      document.querySelectorAll('.preset-btn[data-columns]').forEach(b => b.classList.remove('active'));
+      document.querySelector('.preset-btn[data-columns="1fr 1fr 1fr"]').classList.add('active');
+      document.querySelectorAll('.rows-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.rows-btn[data-rows="auto"]').classList.add('active');
+      updateColumnsRows();
+    });
+
+    // Column preset buttons
+    document.querySelectorAll('.preset-btn[data-columns]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.preset-btn[data-columns]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const value = this.dataset.columns;
+        columnsInput.value = value;
+        updateColumnsRows();
+      });
+    });
+
+    // Row preset buttons
+    document.querySelectorAll('.rows-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.rows-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const value = this.dataset.rows;
+        rowsInput.value = value;
+        updateColumnsRows();
+      });
+    });
+
+    // Input change handlers
+    columnsInput.addEventListener('input', updateColumnsRows);
+    rowsInput.addEventListener('input', updateColumnsRows);
+
+    function updateColumnsRows() {
+      gridDemo1.style.gridTemplateColumns = columnsInput.value;
+      gridDemo1.style.gridTemplateRows = rowsInput.value;
+      codeColumns.textContent = columnsInput.value;
+      codeRows.textContent = rowsInput.value;
+    }
+
+    // ============================================
+    // SECTION 2: Gap
+    // ============================================
+    const gridDemo2 = document.getElementById('gridDemo2');
+    const gapSlider = document.getElementById('gapSlider');
+    const gapValue = document.getElementById('gapValue');
+    const rowGapInput = document.getElementById('rowGapInput');
+    const colGapInput = document.getElementById('colGapInput');
+    const codeGap = document.getElementById('codeGap');
+
+    // Reset Section 2
+    document.getElementById('resetSection2').addEventListener('click', function() {
+      gapSlider.value = 20;
+      rowGapInput.value = 20;
+      colGapInput.value = 20;
+      gapValue.textContent = '20px';
+      gridDemo2.style.gap = '20px';
+      gridDemo2.style.rowGap = '';
+      gridDemo2.style.columnGap = '';
+      codeGap.textContent = '20px';
+    });
+
+    gapSlider.addEventListener('input', function() {
+      const value = this.value + 'px';
+      gapValue.textContent = value;
+      gridDemo2.style.gap = value;
+      rowGapInput.value = this.value;
+      colGapInput.value = this.value;
+      codeGap.textContent = value;
+    });
+
+    rowGapInput.addEventListener('input', updateSeparateGaps);
+    colGapInput.addEventListener('input', updateSeparateGaps);
+
+    function updateSeparateGaps() {
+      const rowGap = rowGapInput.value + 'px';
+      const colGap = colGapInput.value + 'px';
+      gridDemo2.style.rowGap = rowGap;
+      gridDemo2.style.columnGap = colGap;
+      
+      if (rowGapInput.value === colGapInput.value) {
+        codeGap.textContent = rowGap;
+        gapValue.textContent = rowGap;
+      } else {
+        codeGap.textContent = `${rowGap} ${colGap}`;
+        gapValue.textContent = `${rowGap} ${colGap}`;
+      }
+    }
+
+    // ============================================
+    // SECTION 3: Grid Placement
+    // ============================================
+    const gridDemo3 = document.getElementById('gridDemo3');
+    const ninjaItems = gridDemo3.querySelectorAll('.grid-item');
+    const itemSelectBtns = document.querySelectorAll('.item-select-btn');
+    const colStart = document.getElementById('colStart');
+    const colEnd = document.getElementById('colEnd');
+    const rowStart = document.getElementById('rowStart');
+    const rowEnd = document.getElementById('rowEnd');
+    const codePlacementCol = document.getElementById('codePlacementCol');
+    const codePlacementRow = document.getElementById('codePlacementRow');
+
+    let selectedNinjaIndex = 0;
+
+    // Store each ninja's placement
+    let ninjaplacements = [
+      { colStart: 'auto', colEnd: 'auto', rowStart: 'auto', rowEnd: 'auto' },
+      { colStart: 'auto', colEnd: 'auto', rowStart: 'auto', rowEnd: 'auto' },
+      { colStart: 'auto', colEnd: 'auto', rowStart: 'auto', rowEnd: 'auto' },
+      { colStart: 'auto', colEnd: 'auto', rowStart: 'auto', rowEnd: 'auto' }
+    ];
+
+    // Reset Section 3
+    document.getElementById('resetSection3').addEventListener('click', function() {
+      // Reset all ninja placements
+      ninjaplacements = [
+        { colStart: 'auto', colEnd: 'auto', rowStart: 'auto', rowEnd: 'auto' },
+        { colStart: 'auto', colEnd: 'auto', rowStart: 'auto', rowEnd: 'auto' },
+        { colStart: 'auto', colEnd: 'auto', rowStart: 'auto', rowEnd: 'auto' },
+        { colStart: 'auto', colEnd: 'auto', rowStart: 'auto', rowEnd: 'auto' }
+      ];
+      
+      // Reset all ninja styles
+      ninjaItems.forEach(ninja => {
+        ninja.style.gridColumn = 'auto';
+        ninja.style.gridRow = 'auto';
+        ninja.classList.remove('selected');
+      });
+      
+      // Select first ninja
+      selectedNinjaIndex = 0;
+      ninjaItems[0].classList.add('selected');
+      itemSelectBtns.forEach((b, i) => {
+        b.classList.remove('active');
+        b.style.background = 'rgba(255, 255, 255, 0.1)';
+      });
+      itemSelectBtns[0].classList.add('active');
+      itemSelectBtns[0].style.background = ninjaColors[0];
+      
+      // Reset dropdowns
+      colStart.value = 'auto';
+      colEnd.value = 'auto';
+      rowStart.value = 'auto';
+      rowEnd.value = 'auto';
+      
+      // Reset code selector name
+      document.getElementById('ninjaSelector').textContent = '.red-ninja';
+      
+      updatePlacementDisplay();
+    });
+
+    const ninjaNames = ['red-ninja', 'green-ninja', 'purple-ninja', 'orange-ninja'];
+    const ninjaColors = ['rgba(230,57,70,0.2)', 'rgba(42,157,143,0.2)', 'rgba(157,78,221,0.2)', 'rgba(247,127,0,0.2)'];
+
+    itemSelectBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        itemSelectBtns.forEach((b, i) => {
+          b.classList.remove('active');
+          b.style.background = 'rgba(255, 255, 255, 0.1)';
+        });
+        this.classList.add('active');
+        
+        ninjaItems.forEach(item => item.classList.remove('selected'));
+        selectedNinjaIndex = parseInt(this.dataset.item);
+        ninjaItems[selectedNinjaIndex].classList.add('selected');
+        
+        // Update button background
+        this.style.background = ninjaColors[selectedNinjaIndex];
+        
+        // Update code selector name
+        document.getElementById('ninjaSelector').textContent = '.' + ninjaNames[selectedNinjaIndex];
+
+        // Load this ninja's current values
+        const placement = ninjaplacements[selectedNinjaIndex];
+        colStart.value = placement.colStart;
+        colEnd.value = placement.colEnd;
+        rowStart.value = placement.rowStart;
+        rowEnd.value = placement.rowEnd;
+        updatePlacementDisplay();
+      });
+    });
+
+    colStart.addEventListener('change', updateNinjaPlacement);
+    colEnd.addEventListener('change', updateNinjaPlacement);
+    rowStart.addEventListener('change', updateNinjaPlacement);
+    rowEnd.addEventListener('change', updateNinjaPlacement);
+
+    function updateNinjaPlacement() {
+      const ninja = ninjaItems[selectedNinjaIndex];
+      const placement = ninjaplacements[selectedNinjaIndex];
+
+      placement.colStart = colStart.value;
+      placement.colEnd = colEnd.value;
+      placement.rowStart = rowStart.value;
+      placement.rowEnd = rowEnd.value;
+
+      // Build grid-column value
+      if (placement.colStart === 'auto' && placement.colEnd === 'auto') {
+        ninja.style.gridColumn = 'auto';
+      } else if (placement.colEnd === 'auto') {
+        ninja.style.gridColumn = placement.colStart;
+      } else {
+        ninja.style.gridColumn = `${placement.colStart} / ${placement.colEnd}`;
+      }
+
+      // Build grid-row value
+      if (placement.rowStart === 'auto' && placement.rowEnd === 'auto') {
+        ninja.style.gridRow = 'auto';
+      } else if (placement.rowEnd === 'auto') {
+        ninja.style.gridRow = placement.rowStart;
+      } else {
+        ninja.style.gridRow = `${placement.rowStart} / ${placement.rowEnd}`;
+      }
+
+      updatePlacementDisplay();
+    }
+
+    function updatePlacementDisplay() {
+      const placement = ninjaplacements[selectedNinjaIndex];
+      
+      document.getElementById('colStartVal').textContent = placement.colStart;
+      document.getElementById('colEndVal').textContent = placement.colEnd;
+      document.getElementById('rowStartVal').textContent = placement.rowStart;
+      document.getElementById('rowEndVal').textContent = placement.rowEnd;
+
+      // Update code display
+      let colValue = 'auto';
+      let rowValue = 'auto';
+
+      if (placement.colStart !== 'auto' || placement.colEnd !== 'auto') {
+        colValue = placement.colEnd === 'auto' ? placement.colStart : `${placement.colStart} / ${placement.colEnd}`;
+      }
+
+      if (placement.rowStart !== 'auto' || placement.rowEnd !== 'auto') {
+        rowValue = placement.rowEnd === 'auto' ? placement.rowStart : `${placement.rowStart} / ${placement.rowEnd}`;
+      }
+
+      codePlacementCol.textContent = colValue;
+      codePlacementRow.textContent = rowValue;
+    }
+
+    // ============================================
+    // SECTION 4: Grid Template Areas
+    // ============================================
+    const gridDemo4 = document.getElementById('gridDemo4');
+    const areasInput = document.getElementById('areasInput');
+    const codeAreas = document.getElementById('codeAreas');
+    const areaPresets = document.querySelectorAll('.area-preset');
+
+    // Reset Section 4
+    document.getElementById('resetSection4').addEventListener('click', function() {
+      areasInput.value = '"header header header"\n"sidebar main main"\n"footer footer footer"';
+      areaPresets.forEach(b => b.classList.remove('active'));
+      document.querySelector('.area-preset[data-areas*="header header header"]').classList.add('active');
+      
+      // Remove aside if it exists
+      const asideEl = gridDemo4.querySelector('[style*="grid-area: aside"]');
+      if (asideEl) asideEl.remove();
+      
+      updateGridAreas();
+    });
+
+    areaPresets.forEach(btn => {
+      btn.addEventListener('click', function() {
+        areaPresets.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        const areas = this.dataset.areas;
+        areasInput.value = areas.replace(/" "/g, '"\n"');
+        updateGridAreas();
+      });
+    });
+
+    areasInput.addEventListener('input', updateGridAreas);
+
+    function updateGridAreas() {
+      const areasValue = areasInput.value.trim();
+      
+      // Parse the areas to determine structure
+      const lines = areasValue.split('\n').map(line => line.trim()).filter(line => line);
+      
+      // Apply to grid
+      gridDemo4.style.gridTemplateAreas = lines.join(' ');
+      
+      // Count unique areas and columns
+      const firstLine = lines[0] || '';
+      const areaNames = firstLine.replace(/"/g, '').split(/\s+/);
+      const numCols = areaNames.length;
+      
+      // Update columns based on area count
+      if (numCols === 2) {
+        gridDemo4.style.gridTemplateColumns = '200px 1fr';
+      } else if (numCols === 3) {
+        gridDemo4.style.gridTemplateColumns = '200px 1fr 1fr';
+      } else {
+        gridDemo4.style.gridTemplateColumns = `repeat(${numCols}, 1fr)`;
+      }
+
+      // Check for 'aside' area and show/hide it
+      const allAreas = areasValue.replace(/"/g, '').split(/\s+/);
+      const hasAside = allAreas.includes('aside');
+      
+      // Handle aside element
+      let asideEl = gridDemo4.querySelector('[style*="grid-area: aside"]');
+      if (hasAside && !asideEl) {
+        asideEl = document.createElement('div');
+        asideEl.className = 'grid-item ninja-item';
+        asideEl.style.cssText = 'grid-area: aside; background: linear-gradient(145deg, #9d4edd, #7b2cbf);';
+        asideEl.innerHTML = '🎎<span class="area-name">aside</span>';
+        gridDemo4.appendChild(asideEl);
+      } else if (!hasAside && asideEl) {
+        asideEl.remove();
+      }
+
+      // Update code display
+      const formattedAreas = lines.map(line => '    ' + line).join('\n');
+      codeAreas.innerHTML = formattedAreas;
+    }
+
+    // Initialize
+    updateColumnsRows();
+    updatePlacementDisplay();
+  </script>
+</body>
+</html>
